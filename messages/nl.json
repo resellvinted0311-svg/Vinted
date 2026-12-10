@@ -218,7 +218,8 @@
       "zoomIn": "Foto {index} van {total} vergroten",
       "zoomOut": "Foto {index} van {total} verkleinen",
       "thumbnail": "Foto {index} van {total} bekijken"
-    }
+    },
+    "noPhotoYet": "Dit stuk is nog niet gefotografeerd: staat, materiaal en plat opgemeten maten staan hier."
   },
   "cart": {
     "title": "Winkelmand",
@@ -1253,5 +1254,12 @@
     "brand": "De beschikbare tweedehands stukken van {brand}. Elk artikel is uniek, met de echte maten en de staat zonder omwegen beschreven.",
     "category": "{category} tweedehands, stuk voor stuk. Echte maten, staat beschreven, verzending vanuit Frankrijk.",
     "legalNotice": "Identiteit van de uitgever van de site en de wettelijke contactgegevens van de winkel."
+  },
+  "notFound": {
+    "code": "Fout 404",
+    "title": "Deze hanger is leeg",
+    "body": "De gevraagde pagina bestaat niet, of niet meer: het stuk heeft misschien een koper gevonden, of de link is onvolledig. De rest van de voorraad wacht op u.",
+    "catalogue": "Naar de catalogus",
+    "home": "Terug naar de startpagina"
   }
 }

@@ -218,7 +218,8 @@
       "zoomIn": "Foto {index} von {total} vergrößern",
       "zoomOut": "Foto {index} von {total} verkleinern",
       "thumbnail": "Foto {index} von {total} ansehen"
-    }
+    },
+    "noPhotoYet": "Dieses Stück ist noch nicht fotografiert: Zustand, Material und liegend gemessene Maße stehen hier."
   },
   "cart": {
     "title": "Warenkorb",
@@ -1253,5 +1254,12 @@
     "brand": "Die verfügbaren {brand}-Teile aus zweiter Hand. Jedes Stück ist ein Unikat, mit tatsächlichen Maßen und offen beschriebenem Zustand.",
     "category": "{category} aus zweiter Hand, Stück für Stück. Tatsächliche Maße, beschriebener Zustand, Versand aus Frankreich.",
     "legalNotice": "Identität des Seitenbetreibers und rechtliche Kontaktdaten des Shops."
+  },
+  "notFound": {
+    "code": "Fehler 404",
+    "title": "Dieser Bügel ist leer",
+    "body": "Die gesuchte Seite gibt es nicht oder nicht mehr: Das Stück hat vielleicht einen Käufer gefunden, oder der Link ist unvollständig. Der Rest des Sortiments wartet auf Sie.",
+    "catalogue": "Zum Katalog",
+    "home": "Zur Startseite"
   }
 }

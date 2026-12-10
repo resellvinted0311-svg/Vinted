@@ -218,7 +218,8 @@
       "zoomIn": "Zoom in on photo {index} of {total}",
       "zoomOut": "Zoom out of photo {index} of {total}",
       "thumbnail": "View photo {index} of {total}"
-    }
+    },
+    "noPhotoYet": "This item has not been photographed yet: its condition, material and flat measurements are detailed here."
   },
   "cart": {
     "title": "Basket",
@@ -1253,5 +1254,12 @@
     "brand": "The {brand} pieces available second-hand. Every item is unique, with its real measurements and its condition described plainly.",
     "category": "{category} second-hand, piece by piece. Real measurements, condition described, shipped from France.",
     "legalNotice": "The site publisher’s identity and the shop’s legal contact details."
+  },
+  "notFound": {
+    "code": "Error 404",
+    "title": "This hanger is empty",
+    "body": "The page you asked for does not exist, or no longer does: the item may have found a buyer, or the link is incomplete. The rest of the stock is waiting for you.",
+    "catalogue": "Browse the catalogue",
+    "home": "Back to the home page"
   }
 }

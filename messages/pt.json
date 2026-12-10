@@ -218,7 +218,8 @@
       "zoomIn": "Ampliar a foto {index} de {total}",
       "zoomOut": "Reduzir a foto {index} de {total}",
       "thumbnail": "Ver a foto {index} de {total}"
-    }
+    },
+    "noPhotoYet": "Esta peça ainda não foi fotografada: o estado, o material e as medidas tiradas em plano estão aqui detalhados."
   },
   "cart": {
     "title": "Cesto",
@@ -1253,5 +1254,12 @@
     "brand": "As peças {brand} disponíveis em segunda mão. Cada artigo é único, com as suas medidas reais e o estado descrito sem rodeios.",
     "category": "{category} em segunda mão, peça a peça. Medidas reais, estado descrito, envio de França.",
     "legalNotice": "Identidade do editor do site e contactos legais da loja."
+  },
+  "notFound": {
+    "code": "Erro 404",
+    "title": "Este cabide está vazio",
+    "body": "A página pedida não existe, ou já não existe: a peça pode ter encontrado comprador, ou a ligação está incompleta. O resto do stock está à sua espera.",
+    "catalogue": "Ver o catálogo",
+    "home": "Voltar ao início"
   }
 }

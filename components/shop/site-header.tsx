@@ -124,7 +124,10 @@ export async function SiteHeader() {
           de la boutique, pas son argument. La baseline reste là où elle
           informe — en tête de vitrine et dans le colophon.
         */}
-        <Wordmark size="md" tagline={false} className="nav-bar__mark" />
+        {/* « sm » : un cran plus petit sous 640 px, identique au-delà. C'est
+            ce qui laisse la signature et les quatre services partager une
+            seule ligne sur téléphone. */}
+        <Wordmark size="sm" tagline={false} className="nav-bar__mark" />
 
         <nav
           aria-label={t('mainNav')}

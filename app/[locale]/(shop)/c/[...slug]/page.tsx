@@ -91,6 +91,7 @@ export default async function CategoryPage({
         cadrage={bandeau?.cadrage ?? '50% 50%'}
         zoom={bandeau?.zoom ?? 1}
         alt={bandeau?.alt ?? ''}
+        rayon={category.slug}
       />
 
       <div className="mx-auto max-w-[var(--colonne)] px-4 pt-6 sm:px-6">

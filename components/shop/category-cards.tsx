@@ -126,6 +126,7 @@ export function CategoryCards({
               image={visuel(entry.slug, covers)}
               ratio="aspect-[4/5]"
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+              rayon={entry.slug}
             />
           </Reveal>
         ))}

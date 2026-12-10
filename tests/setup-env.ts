@@ -12,4 +12,9 @@ config({ path: '.env', override: false })
 // On l'allume donc ici, pour toute la suite. Le comportement ÉTEINT a ses
 // propres tests, qui retirent explicitement la variable — voir
 // `tests/integration/negotiation-switch.test.ts`.
-process.env.OFFERS_ENABLED ??= '1'
+//
+// Une valeur VIDE compte comme absente : `.env.example` porte
+// `OFFERS_ENABLED=""`, et un `.env` recopié depuis lui éteignait la négociation
+// pour toute la suite — trente tests d'offres tombaient d'un coup, sur un poste
+// neuf, sans que rien dans le code n'ait changé.
+if (!process.env.OFFERS_ENABLED) process.env.OFFERS_ENABLED = '1'

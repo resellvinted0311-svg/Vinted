@@ -218,7 +218,8 @@
       "zoomIn": "Agrandir la photo {index} sur {total}",
       "zoomOut": "Réduire la photo {index} sur {total}",
       "thumbnail": "Voir la photo {index} sur {total}"
-    }
+    },
+    "noPhotoYet": "Cette pièce n’est pas encore photographiée : son état, sa matière et ses mesures relevées à plat sont détaillés ici."
   },
   "cart": {
     "title": "Panier",
@@ -1253,5 +1254,12 @@
     "brand": "Les pièces {brand} disponibles en seconde main. Chaque article est unique, avec ses mesures réelles et son état décrit sans détour.",
     "category": "{category} en seconde main, pièce par pièce. Mesures réelles, état décrit, expédition depuis la France.",
     "legalNotice": "Identité de l’éditeur du site et coordonnées légales de la boutique."
+  },
+  "notFound": {
+    "code": "Erreur 404",
+    "title": "Ce cintre est vide",
+    "body": "La page demandée n’existe pas, ou plus : la pièce a peut-être trouvé preneur, ou le lien est incomplet. Tout le reste du stock vous attend.",
+    "catalogue": "Voir le catalogue",
+    "home": "Revenir à l’accueil"
   }
 }

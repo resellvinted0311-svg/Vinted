@@ -2,6 +2,26 @@ import { getTranslations } from 'next-intl/server'
 import { Link } from '@/lib/i18n/navigation'
 import type { FacetEntry } from '@/lib/db/queries/articles'
 import { Reveal } from '@/components/motion/reveal'
+import { TEINTES, rayonDe } from '@/lib/design/familles'
+import { Pictogramme } from './pictogramme'
+
+function PastilleRayon({ rayon }: { rayon: string }) {
+  const { famille, pictogramme } = rayonDe(rayon)
+  const teinte = TEINTES[famille]
+  return (
+    <span
+      aria-hidden
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+      style={{ backgroundColor: teinte.fond, color: teinte.trait }}
+    >
+      <Pictogramme
+        nom={pictogramme}
+        trait={1.4}
+        className="etiquette__dessin w-7"
+      />
+    </span>
+  )
+}
 
 /**
  * Un raccourci vers une tranche du catalogue, avec son effectif.
@@ -82,13 +102,21 @@ export async function ShortcutGrid({
                 pathname: '/catalogue',
                 query: { [param]: entry.value },
               }}
-              className="lift flex min-h-[72px] flex-col justify-center gap-1 rounded-card ruled bg-paper-raised px-4 py-3"
+              className="lift group flex min-h-[72px] items-center gap-3 rounded-card ruled bg-paper-raised px-4 py-3"
             >
-              <span className="font-display text-lg font-bold uppercase leading-none tracking-tight text-ink">
-                {entry.label}
-              </span>
-              <span className="data label-reg text-muted">
-                {t('pieceCount', { count: entry.count })}
+              {/* Le raccourci de rayon porte son pictogramme, dans la teinte
+                  de sa famille : les mêmes repères que les vignettes sans
+                  photo, pour qu'on reconnaisse d'un coup d'œil où l'on va.
+                  Le raccourci de taille n'en a pas — une taille ne se dessine
+                  pas. */}
+              {param === 'cat' ? <PastilleRayon rayon={entry.value} /> : null}
+              <span className="flex min-w-0 flex-col gap-1">
+                <span className="font-display text-lg font-bold uppercase leading-none tracking-tight text-ink">
+                  {entry.label}
+                </span>
+                <span className="data label-reg text-muted">
+                  {t('pieceCount', { count: entry.count })}
+                </span>
               </span>
             </Link>
           </Reveal>

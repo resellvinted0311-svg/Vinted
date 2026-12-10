@@ -218,7 +218,8 @@
       "zoomIn": "Ingrandisci la foto {index} di {total}",
       "zoomOut": "Riduci la foto {index} di {total}",
       "thumbnail": "Vedi la foto {index} di {total}"
-    }
+    },
+    "noPhotoYet": "Questo capo non è ancora fotografato: stato, materiale e misure prese in piano sono indicati qui."
   },
   "cart": {
     "title": "Carrello",
@@ -1253,5 +1254,12 @@
     "brand": "I capi {brand} disponibili di seconda mano. Ogni articolo è unico, con le sue misure reali e le condizioni descritte senza giri di parole.",
     "category": "{category} di seconda mano, pezzo per pezzo. Misure reali, condizioni descritte, spedizione dalla Francia.",
     "legalNotice": "Identità dell’editore del sito e recapiti legali della boutique."
+  },
+  "notFound": {
+    "code": "Errore 404",
+    "title": "Questa gruccia è vuota",
+    "body": "La pagina richiesta non esiste, o non esiste più: forse il capo ha trovato un acquirente, oppure il link è incompleto. Il resto dell’assortimento ti aspetta.",
+    "catalogue": "Vedi il catalogo",
+    "home": "Torna alla home"
   }
 }

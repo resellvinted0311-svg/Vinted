@@ -987,17 +987,18 @@
     et au-delà de 480 px, rien ne change.
   */
   @media (max-width: 479px) {
-    .nav-bar {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas:
-        'mark'
-        'tools'
-        'nav';
-      justify-items: start;
-    }
+    /*
+      DEUX registres, et non plus trois.
 
-    .nav-bar__tools {
-      justify-content: flex-start;
+      La signature avait été descendue sur sa propre ligne parce qu'elle
+      touchait « Favoris » à 390 px. La barre faisait alors cent cinquante-cinq
+      pixels de haut — un cinquième d'écran de téléphone avant la moindre
+      pièce. La signature est maintenant composée un cran plus petit sous
+      640 px (voir `site-header.tsx`) : 130 px au lieu de 162, et elle tient
+      sur la ligne des services avec de la marge, jusqu'à 360 px de large.
+    */
+    .nav-bar {
+      column-gap: 0.5rem;
     }
   }
 
@@ -1205,6 +1206,240 @@
     font-family: var(--font-plex-mono), ui-monospace, Menlo, monospace;
     font-variant-numeric: tabular-nums;
     font-feature-settings: 'tnum' 1;
+  }
+
+  /*
+    L'étiquette d'une pièce sans photographie (components/shop/etiquette.tsx).
+
+    Le fond est la teinte de la famille, travaillée de deux façons : une lumière
+    douce en haut à gauche, qui donne du relief sans ombre portée, et une trame
+    croisée à peine visible — un tissage, pas un motif. Les deux sont si
+    légères qu'une grille entière d'étiquettes reste calme : c'est la teinte
+    qui change d'une pièce à l'autre, pas le bruit.
+  */
+  .etiquette {
+    background-color: var(--etiquette-fond);
+    background-image:
+      radial-gradient(
+        120% 75% at 18% 0%,
+        rgb(255 255 255 / 0.72),
+        transparent 62%
+      ),
+      repeating-linear-gradient(
+        45deg,
+        rgb(16 35 58 / 0.028) 0 1px,
+        transparent 1px 7px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        rgb(16 35 58 / 0.028) 0 1px,
+        transparent 1px 7px
+      );
+    color: var(--etiquette-trait);
+  }
+
+  .etiquette__couture {
+    border: 1.5px dashed
+      color-mix(in oklab, var(--etiquette-trait) 42%, transparent);
+  }
+
+  .etiquette__oeillet {
+    border-radius: 9999px;
+    background: var(--paper);
+    box-shadow:
+      inset 0 1px 2px rgb(16 35 58 / 0.18),
+      0 0 0 1.5px color-mix(in oklab, var(--etiquette-trait) 45%, transparent);
+  }
+
+  .etiquette__taille {
+    box-shadow:
+      0 1px 0 rgb(16 35 58 / 0.06),
+      0 4px 14px -6px rgb(16 35 58 / 0.35);
+  }
+
+  .etiquette__pastille {
+    box-shadow:
+      0 0 0 2px var(--paper),
+      0 0 0 3.5px color-mix(in oklab, var(--etiquette-trait) 40%, transparent);
+  }
+
+  /*
+    Le dessin se soulève quand on survole la vignette — le même geste que la
+    fiche elle-même, un cran plus loin. Il ne bouge que sur un appareil qui
+    survole : au doigt, un mouvement qui ne se termine jamais ne sert à rien.
+  */
+  .etiquette__dessin {
+    transition: transform 420ms var(--ease-out);
+    transform-origin: 50% 70%;
+  }
+
+  @media (hover: hover) {
+    .group:hover .etiquette__dessin {
+      transform: translateY(-4px) rotate(-4deg) scale(1.04);
+    }
+  }
+
+  /*
+    La vitrine d'accueil sans photographie (components/shop/vitrine-vivante.tsx).
+
+    Quatre taches de couleur, floutées, qui dérivent sur des cycles de durées
+    différentes — 19, 23, 29 et 31 secondes, des nombres premiers entre eux,
+    pour que la composition ne se répète jamais à l'identique. Le flou est
+    fort et les teintes pâles : on doit sentir que le fond vit, jamais le
+    regarder.
+
+    Un grain très fin par-dessus évite l'aspect « dégradé d'écran » des aplats
+    flous, qui font bon marché dès qu'on les voit en grand.
+  */
+  .vitrine-fond {
+    overflow: hidden;
+    background: linear-gradient(180deg, #f7f9fd 0%, #eef3fa 100%);
+  }
+
+  .vitrine-fond::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+
+  .vitrine-fond__tache {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(64px);
+    opacity: 0.9;
+    animation: vitrine-derive 23s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .vitrine-fond__tache--1 {
+    width: 52vw;
+    height: 52vw;
+    left: -14vw;
+    top: -24vw;
+    background: #d9e6f8;
+    animation-duration: 29s;
+  }
+
+  .vitrine-fond__tache--2 {
+    width: 40vw;
+    height: 40vw;
+    right: -8vw;
+    top: -14vw;
+    background: #e8e1f7;
+    animation-duration: 23s;
+    animation-delay: -7s;
+  }
+
+  .vitrine-fond__tache--3 {
+    width: 36vw;
+    height: 36vw;
+    right: 16vw;
+    bottom: -22vw;
+    background: #f5e1de;
+    animation-duration: 31s;
+    animation-delay: -13s;
+  }
+
+  .vitrine-fond__tache--4 {
+    width: 26vw;
+    height: 26vw;
+    left: 30vw;
+    bottom: -16vw;
+    background: #dcebe0;
+    animation-duration: 19s;
+    animation-delay: -4s;
+  }
+
+  @keyframes vitrine-derive {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(4vw, 2.5vw, 0) scale(1.1);
+    }
+    100% {
+      transform: translate3d(-3vw, -1.5vw, 0) scale(0.94);
+    }
+  }
+
+  /*
+    Les étiquettes volantes : une arrivée en fondu montant, décalée d'une carte
+    à l'autre, puis une flottaison lente. Le conteneur flotte, la carte
+    réagit au survol : deux éléments, parce qu'une même propriété `transform`
+    ne peut pas porter à la fois une animation continue et une réaction
+    au pointeur sans que l'une écrase l'autre.
+  */
+  .etiquette-volante {
+    animation:
+      etiquette-arrivee 900ms var(--ease-out) var(--delai, 0ms) both,
+      etiquette-flotte 7.5s ease-in-out var(--decalage, 0s) infinite;
+  }
+
+  .etiquette-volante__carte {
+    rotate: var(--inclinaison, 0deg);
+    box-shadow:
+      0 1px 0 rgb(16 35 58 / 0.05),
+      0 18px 40px -18px rgb(16 35 58 / 0.42),
+      0 0 0 1px rgb(16 35 58 / 0.06);
+    transition:
+      rotate 380ms var(--ease-out),
+      transform 380ms var(--ease-out),
+      box-shadow 380ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .etiquette-volante__carte:hover {
+      rotate: 0deg;
+      transform: translateY(-6px) scale(1.03);
+      box-shadow:
+        0 1px 0 rgb(16 35 58 / 0.05),
+        0 28px 50px -20px rgb(16 35 58 / 0.5),
+        0 0 0 1px rgb(16 35 58 / 0.08);
+    }
+  }
+
+  .etiquette-volante__carte:focus-visible {
+    rotate: 0deg;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  @keyframes etiquette-arrivee {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes etiquette-flotte {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Les pictogrammes du collage mobile, à peine présents derrière le titre. */
+  .vitrine-collage {
+    opacity: 0.55;
+    animation: etiquette-flotte 9s ease-in-out infinite;
+  }
+
+  .vitrine-collage:nth-child(2) {
+    animation-delay: -3s;
+  }
+
+  .vitrine-collage:nth-child(3) {
+    animation-delay: -6s;
   }
 }
 

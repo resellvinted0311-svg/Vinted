@@ -26,6 +26,12 @@ Règles qui valent pour chaque étape :
 - Tarifs de port réels 2026 (Colissimo, Mondial Relay), modifiables dans
   `/fr/admin/livraison`.
 - Négociation éteinte (`OFFERS_ENABLED` absente), y compris dans les CGV.
+- Le site est présentable SANS aucune photo : chaque pièce montre son
+  étiquette dessinée (rayon, marque, taille), chaque rayon sa teinte et son
+  pictogramme, et l'accueil une vitrine animée avec les dernières pièces
+  entrées. Les photos remplaceront ces visuels d'elles-mêmes, au fur et à
+  mesure. Page 404 traduite, barre de navigation sur deux lignes au lieu de
+  trois sur téléphone.
 - Une modification faite dans SuiviVinted n'efface jamais une photo ajoutée
   depuis la régie.
 - Prêts dans le code, en attente des variables : identité légale d'une SAS

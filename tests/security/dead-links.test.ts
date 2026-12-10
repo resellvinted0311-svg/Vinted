@@ -69,6 +69,13 @@ function collecterRoutes(): string[][] {
           .filter((segment) => segment.length > 0)
           // `(shop)` et consorts : groupes de routes, invisibles dans l'URL.
           .filter((segment) => !/^\(.*\)$/.test(segment))
+        // Le fourre-tout `[...introuvable]` ne sert QUE la page 404 : il
+        // « accepte » toutes les adresses précisément pour les refuser. Le
+        // compter comme une route ferait passer pour vivant n'importe quel
+        // lien inventé, et ce test ne prouverait plus rien.
+        if (segments.length === 1 && segments[0] === '[...introuvable]') {
+          continue
+        }
         motifs.push(segments)
       }
     }
@@ -170,7 +177,11 @@ function collecterLiens(): Lien[] {
  * déjà sa langue parce qu'il sert d'action à un formulaire HTML pur, que
  * next-intl ne réécrit pas.
  */
-const HORS_PORTEE = [/^\/api\//, /^\/placeholder\//, /^\/(fr|en|es|it|nl|de|pt|pl)\//]
+const HORS_PORTEE = [
+  /^\/api\//,
+  /^\/placeholder\//,
+  /^\/(fr|en|es|it|nl|de|pt|pl)\//,
+]
 
 describe('liens internes', () => {
   const liens = collecterLiens().filter(

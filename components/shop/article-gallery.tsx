@@ -35,9 +35,20 @@ import { ArticleImage, type ArticleImageData } from './article-image'
 export function ArticleGallery({
   images,
   soldLabel,
+  sansPhoto,
+  legendeSansPhoto,
 }: {
   images: ArticleImageData[]
   soldLabel: string | null
+  /**
+   * Ce qui tient le cadre tant que la pièce n'a aucune photographie : son
+   * étiquette, rendue côté serveur. Un lavis uni le tenait jusqu'ici — un
+   * grand rectangle vide en tête de fiche, qui se lisait comme une image
+   * cassée.
+   */
+  sansPhoto?: React.ReactNode
+  /** Une phrase factuelle sous l'étiquette : la pièce n'est pas encore photographiée. */
+  legendeSansPhoto?: string
 }) {
   const t = useTranslations('article.gallery')
   const [active, setActive] = useState(0)
@@ -76,7 +87,24 @@ export function ArticleGallery({
 
   if (images.length === 0) {
     return (
-      <div className="wash-accent aspect-[3/4] w-full rounded-card ruled" />
+      <figure className="flex flex-col gap-2">
+        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-card ruled">
+          {sansPhoto ?? <div className="wash-accent h-full w-full" />}
+
+          {/* La mention « Vendu » manquait ici : sans photographie, une pièce
+              vendue ne se distinguait en rien d'une pièce disponible. */}
+          {soldLabel ? (
+            <span className="label-reg absolute left-3 top-3 rounded-input border-[1.5px] border-mark bg-mark px-2 py-1 text-ink-inverse">
+              {soldLabel}
+            </span>
+          ) : null}
+        </div>
+        {legendeSansPhoto ? (
+          <figcaption className="text-xs text-muted">
+            {legendeSansPhoto}
+          </figcaption>
+        ) : null}
+      </figure>
     )
   }
 

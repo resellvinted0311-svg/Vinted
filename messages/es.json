@@ -218,7 +218,8 @@
       "zoomIn": "Ampliar la foto {index} de {total}",
       "zoomOut": "Reducir la foto {index} de {total}",
       "thumbnail": "Ver la foto {index} de {total}"
-    }
+    },
+    "noPhotoYet": "Esta pieza aún no está fotografiada: su estado, su material y sus medidas tomadas en plano se detallan aquí."
   },
   "cart": {
     "title": "Cesta",
@@ -1253,5 +1254,12 @@
     "brand": "Las piezas {brand} disponibles de segunda mano. Cada artículo es único, con sus medidas reales y su estado descrito sin rodeos.",
     "category": "{category} de segunda mano, pieza a pieza. Medidas reales, estado descrito, envío desde Francia.",
     "legalNotice": "Identidad del editor del sitio y datos legales de la tienda."
+  },
+  "notFound": {
+    "code": "Error 404",
+    "title": "Esta percha está vacía",
+    "body": "La página solicitada no existe, o ya no existe: puede que la pieza haya encontrado comprador o que el enlace esté incompleto. El resto del stock le espera.",
+    "catalogue": "Ver el catálogo",
+    "home": "Volver al inicio"
   }
 }

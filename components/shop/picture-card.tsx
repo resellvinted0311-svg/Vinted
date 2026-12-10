@@ -1,6 +1,39 @@
 import { Link } from '@/lib/i18n/navigation'
 import { cn } from '@/lib/utils/cn'
 import { ArticleImage } from './article-image'
+import { Pictogramme } from './pictogramme'
+import { TEINTES, rayonDe } from '@/lib/design/familles'
+
+/**
+ * Le fond d'une carte de rayon sans photographie : la teinte de la famille et
+ * son pictogramme, en grand, débordant du coin haut droit.
+ *
+ * Le dessin est volontairement coupé par le bord : un pictogramme entier et
+ * centré se lirait comme une icône d'application, un dessin qui sort du cadre
+ * se lit comme une illustration. Le titre garde tout le bas de la carte.
+ */
+function TuileRayon({ rayon }: { rayon?: string }) {
+  const { famille, pictogramme } = rayonDe(rayon)
+  const teinte = TEINTES[famille]
+  return (
+    <span
+      aria-hidden
+      className="etiquette absolute inset-0"
+      style={
+        {
+          '--etiquette-fond': teinte.fond,
+          '--etiquette-trait': teinte.trait,
+        } as React.CSSProperties
+      }
+    >
+      <Pictogramme
+        nom={pictogramme}
+        trait={1.75}
+        className="etiquette__dessin absolute -right-[12%] -top-[6%] w-[88%] rotate-[-8deg]"
+      />
+    </span>
+  )
+}
 
 /**
  * Une carte d'entrée : une image, et son intitulé posé par-dessus.
@@ -42,6 +75,7 @@ export function PictureCard({
   ratio,
   priority = false,
   sizes,
+  rayon,
 }: {
   /** Chemin SANS préfixe de langue : `Link` de next-intl l'ajoute. */
   href: string
@@ -59,6 +93,12 @@ export function PictureCard({
   ratio: string
   priority?: boolean
   sizes: string
+  /**
+   * Le rayon que la carte représente. Sans photographie, il donne à la carte
+   * sa teinte et son pictogramme — au lieu du lavis uni, identique sur toutes
+   * les cartes, qui faisait d'une grille de rayons une rangée de cases vides.
+   */
+  rayon?: string
 }) {
   return (
     <Link
@@ -76,7 +116,7 @@ export function PictureCard({
           className="absolute inset-0"
         />
       ) : (
-        <span aria-hidden className="wash-accent absolute inset-0" />
+        <TuileRayon rayon={rayon} />
       )}
 
       <span
@@ -126,7 +166,10 @@ export function PictureCard({
         </span>
         {detail ? (
           <span
-            className={cn('data label-reg', image ? 'opacity-90' : 'text-muted')}
+            className={cn(
+              'data label-reg',
+              image ? 'opacity-90' : 'text-muted',
+            )}
           >
             {detail}
           </span>

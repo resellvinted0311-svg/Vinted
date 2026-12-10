@@ -12,6 +12,7 @@ import {
   ArticleGrid,
 } from '@/components/shop/article-card'
 import { ArticleGallery } from '@/components/shop/article-gallery'
+import { Etiquette } from '@/components/shop/etiquette'
 import { MeasurementsTable } from '@/components/shop/measurements-table'
 import { FavoriteButton } from '@/components/shop/favorite-button'
 import { Breadcrumbs } from '@/components/shop/breadcrumbs'
@@ -244,6 +245,25 @@ export default async function ArticlePage({ params }: { params: Params }) {
         <ArticleGallery
           images={article.images}
           soldLabel={isSold ? t('sold') : null}
+          sansPhoto={
+            <Etiquette
+              format="fiche"
+              categorie={article.category.slug}
+              marque={article.brand?.name}
+              taille={article.sizeLabel}
+              couleur={article.color}
+              libelleCouleur={
+                article.color ? tCat(`colors.${article.color}`) : null
+              }
+              details={[
+                tc(`${article.condition}.label`),
+                ...(article.material
+                  ? [tCat(`materials.${article.material}`)]
+                  : []),
+              ]}
+            />
+          }
+          legendeSansPhoto={t('noPhotoYet')}
         />
 
         <div className="flex flex-col gap-6">

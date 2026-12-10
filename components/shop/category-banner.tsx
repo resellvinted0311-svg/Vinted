@@ -7,6 +7,40 @@ import {
 } from '@/lib/providers/storage/delivery'
 import { HeroVideo } from './hero-video'
 import { BarreSurImage } from './barre-sur-image'
+import { Pictogramme } from './pictogramme'
+import { TEINTES, rayonDe } from '@/lib/design/familles'
+
+/**
+ * Le fond d'un bandeau de rayon sans photographie.
+ *
+ * Le dessin est posé contre le bord droit de la COLONNE, pas de la fenêtre :
+ * sur un grand écran, il resterait sinon à deux mètres du titre, et le
+ * bandeau se lirait comme deux éléments sans rapport.
+ */
+function FondRayon({ rayon }: { rayon?: string }) {
+  const { famille, pictogramme } = rayonDe(rayon)
+  const teinte = TEINTES[famille]
+  return (
+    <div
+      aria-hidden
+      className="etiquette absolute inset-0 -z-10"
+      style={
+        {
+          '--etiquette-fond': teinte.fond,
+          '--etiquette-trait': teinte.trait,
+        } as React.CSSProperties
+      }
+    >
+      <div className="relative mx-auto h-full max-w-[var(--colonne)]">
+        <Pictogramme
+          nom={pictogramme}
+          trait={1.75}
+          className="absolute -bottom-[18%] right-2 h-[125%] w-auto rotate-[-6deg] sm:right-8"
+        />
+      </div>
+    </div>
+  )
+}
 
 /**
  * Le bandeau d'un rayon, en tête de sa page.
@@ -101,6 +135,8 @@ export function CategoryBanner({
   zoom = 1,
   /** Description de l'image ; vide si elle est décorative. */
   alt = '',
+  /** Le rayon, pour la teinte et le pictogramme du bandeau sans photographie. */
+  rayon,
 }: {
   title: string
   intro?: string | null
@@ -108,6 +144,7 @@ export function CategoryBanner({
   cadrage?: string
   zoom?: number
   alt?: string
+  rayon?: string
 }) {
   // Une vidéo et une photographie occupent le même cadre : servir une vidéo
   // dans une balise `img` n'afficherait rien — un cadre vide, sans erreur.
@@ -133,8 +170,17 @@ export function CategoryBanner({
       className={`relative isolate overflow-hidden ruled-b${imageUrl ? ' bandeau-sous-barre' : ''}`}
     >
       <div className="bandeau-cadre">
-        {/* Le lavis, qui tient lieu de fond tant qu'aucune image n'est posée. */}
-        <div aria-hidden className="wash-accent absolute inset-0 -z-10" />
+        {/*
+          Sans photographie, le bandeau prend la teinte du rayon et son
+          pictogramme, en grand, à droite. Le lavis uni qu'ils remplacent était
+          le même sur tous les rayons : on ne savait plus, en arrivant, dans
+          quel rayon on était tombé.
+        */}
+        {imageUrl ? (
+          <div aria-hidden className="wash-accent absolute inset-0 -z-10" />
+        ) : (
+          <FondRayon rayon={rayon} />
+        )}
 
         {imageUrl && estVideo ? (
           <HeroVideo

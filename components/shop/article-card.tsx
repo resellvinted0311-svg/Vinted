@@ -5,6 +5,7 @@ import { formatPrice, formatGrams, discountPercent } from '@/lib/utils/format'
 import type { PublicArticleCard } from '@/lib/db/selectors'
 import { isReservationLive } from '@/lib/db/visibility'
 import { ArticleImage } from './article-image'
+import { Etiquette } from './etiquette'
 import { FavoriteButton } from './favorite-button'
 
 /** Retient la traduction demandée, ou le français à défaut. */
@@ -100,10 +101,16 @@ export async function ArticleCard({
         {cover ? (
           <ArticleImage image={cover} sizes={sizes} priority={priority} />
         ) : (
-          // Sans photo, un lavis rose → cuivre occupe le cadre. Le vide est
-          // habité et il porte la teinte du site, là où le quadrillage qu'il
-          // remplace disait « image cassée ».
-          <div className="wash-accent h-full w-full" aria-hidden />
+          // Sans photo, l'étiquette de la pièce : son rayon, sa marque, sa
+          // taille. Le lavis uniforme qu'elle remplace faisait d'un catalogue
+          // sans photographies une grille de rectangles identiques.
+          <Etiquette
+            categorie={article.category?.slug}
+            marque={article.brand?.name}
+            taille={article.sizeLabel}
+            couleur={article.color}
+            libelleCouleur={article.color ? t(`colors.${article.color}`) : null}
+          />
         )}
 
         {/* Mention honnête : la réservation est réelle et temporaire. Ce n'est

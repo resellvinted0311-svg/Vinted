@@ -8,6 +8,12 @@ import {
   MAX_DELIVERY_WIDTH_PLEINE_LARGEUR,
 } from '@/lib/providers/storage/delivery'
 import { HeroVideo } from './hero-video'
+import type { PublicArticleCard } from '@/lib/db/selectors'
+import {
+  CollageMobile,
+  EtiquettesVolantes,
+  FondVivant,
+} from './vitrine-vivante'
 
 /**
  * Le grand visuel d'arrivée.
@@ -66,8 +72,21 @@ import { HeroVideo } from './hero-video'
  * gravée dans un fichier ne se traduit pas, ne se lit pas au lecteur d'écran,
  * et se pixellise au zoom.
  */
-export async function HeroBanner({ imageUrl }: { imageUrl: string | null }) {
+export async function HeroBanner({
+  imageUrl,
+  pieces = [],
+  locale,
+}: {
+  imageUrl: string | null
+  /**
+   * Les dernières pièces entrées. Sans visuel réglé, la vitrine les montre en
+   * étiquettes volantes — voir `vitrine-vivante.tsx`.
+   */
+  pieces?: readonly PublicArticleCard[]
+  locale: string
+}) {
   const t = await getTranslations('home')
+  const tArticle = await getTranslations('article')
 
   // Une vidéo et une photographie occupent le même cadre et se règlent au même
   // endroit : la boutiquière colle une adresse, la page pose la bonne balise.
@@ -147,7 +166,22 @@ export async function HeroBanner({ imageUrl }: { imageUrl: string | null }) {
           Elle reste employée plus bas dans la page, où elle n'entre en
           concurrence avec rien.
         */}
-        <div aria-hidden className="wash-accent absolute inset-0 -z-10" />
+        {imageUrl ? (
+          <div aria-hidden className="wash-accent absolute inset-0 -z-10" />
+        ) : (
+          <>
+            <FondVivant />
+            <CollageMobile />
+          </>
+        )}
+
+        {imageUrl ? null : (
+          <EtiquettesVolantes
+            pieces={pieces}
+            locale={locale}
+            libelleTaille={tArticle('size')}
+          />
+        )}
 
         {imageUrl && estVideo ? (
           <HeroVideo

@@ -153,7 +153,7 @@ export default async function HomePage({
 
   return (
     <>
-      <HeroBanner imageUrl={heroImageUrl} />
+      <HeroBanner imageUrl={heroImageUrl} pieces={latest} locale={locale} />
 
       <ReassuranceBand />
 

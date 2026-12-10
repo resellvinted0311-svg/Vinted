@@ -78,6 +78,24 @@ chiffre d'affaires, ni situation fiscale.
   point d'entrée de son côté). Voir le point correspondant dans
   `docs/mise-en-service.md`.
 
+## Visuels sans photographie
+
+L'inventaire arrive sans photo. Tant qu'une photo manque, le site montre :
+
+- pour une pièce : son **étiquette** (`components/shop/etiquette.tsx`) —
+  teinte de sa famille, pictogramme de son rayon, marque, taille ;
+- pour un rayon : une tuile ou un bandeau à sa teinte et à son pictogramme ;
+- sur l'accueil, sans visuel réglé : la **vitrine vivante**
+  (`components/shop/vitrine-vivante.tsx`) — fond animé et les trois dernières
+  pièces entrées en étiquettes volantes.
+
+Familles, teintes et correspondance rayon → pictogramme :
+`lib/design/familles.ts`. Dessins : `components/shop/pictogramme.tsx`. Un
+rayon ajouté depuis la régie tombe sur le cintre tant qu'on ne lui a pas
+donné de dessin (`tests/domain/familles.test.ts` le signale pour les rayons
+du seed). Dès qu'une photo est posée, elle remplace l'étiquette, sans rien à
+changer.
+
 ## Environnement local
 
 - PostgreSQL s'arrête parfois : `service postgresql start`. Base :
@@ -90,7 +108,14 @@ chiffre d'affaires, ni situation fiscale.
   redémarrer `next start` entre deux passes e2e (10 connexions admin par
   15 min).
 - `tests/setup-env.ts` allume la négociation (`OFFERS_ENABLED=1`) pour la
-  suite ; en production elle est éteinte.
+  suite, même si `.env` la porte vide ; en production elle est éteinte.
+- Le Chromium préinstallé peut ne pas correspondre à la version de
+  Playwright : pour un script à part, passer
+  `executablePath: '/opt/pw-browsers/chromium'` (la configuration des tests
+  e2e le détecte toute seule).
+- Pour voir le site comme en production (sans photos) : sauvegarder puis
+  vider `"ArticleImage"` dans la base locale, et la remplir de nouveau avant
+  les tests.
 
 ## Façon de travailler
 

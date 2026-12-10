@@ -218,7 +218,8 @@
       "zoomIn": "Powiększ zdjęcie {index} z {total}",
       "zoomOut": "Pomniejsz zdjęcie {index} z {total}",
       "thumbnail": "Zobacz zdjęcie {index} z {total}"
-    }
+    },
+    "noPhotoYet": "Ta rzecz nie ma jeszcze zdjęć: jej stan, materiał i wymiary mierzone na płasko są opisane tutaj."
   },
   "cart": {
     "title": "Koszyk",
@@ -1253,5 +1254,12 @@
     "brand": "Dostępne rzeczy marki {brand} z drugiej ręki. Każda jest jedyna w swoim rodzaju, z rzeczywistymi wymiarami i stanem opisanym wprost.",
     "category": "{category} z drugiej ręki, sztuka po sztuce. Rzeczywiste wymiary, opisany stan, wysyłka z Francji.",
     "legalNotice": "Tożsamość wydawcy strony i dane kontaktowe sklepu wymagane prawem."
+  },
+  "notFound": {
+    "code": "Błąd 404",
+    "title": "Ten wieszak jest pusty",
+    "body": "Żądana strona nie istnieje albo już nie istnieje: rzecz mogła znaleźć nabywcę lub link jest niepełny. Reszta asortymentu czeka.",
+    "catalogue": "Zobacz katalog",
+    "home": "Wróć na stronę główną"
   }
 }
