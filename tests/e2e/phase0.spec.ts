@@ -711,10 +711,21 @@ test.describe('Le visuel d’arrivée', () => {
 
     const banniere = page.locator('main section').first()
     await expect(banniere.getByRole('heading', { level: 1 })).toBeVisible()
-    await expect(banniere.getByRole('link')).toHaveCount(1)
     await expect(
       banniere.getByRole('link', { name: 'Voir les pièces disponibles' }),
     ).toBeVisible()
+
+    // Sans visuel réglé, la vitrine montre les dernières pièces entrées en
+    // étiquettes volantes, et chacune est un lien vers SA fiche. Ce ne sont
+    // pas des appels concurrents — on ne choisit pas entre « voir les pièces »
+    // et une pièce — mais la règle reste : en dehors des fiches, UN seul lien.
+    const cibles = await banniere
+      .getByRole('link')
+      .evaluateAll((liens) =>
+        liens.map((lien) => new URL((lien as HTMLAnchorElement).href).pathname),
+      )
+    const appels = cibles.filter((chemin) => !chemin.startsWith('/fr/a/'))
+    expect(appels).toEqual(['/fr/catalogue'])
   })
 })
 

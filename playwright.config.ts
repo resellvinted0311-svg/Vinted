@@ -31,11 +31,18 @@ function detectChromium(): string | undefined {
   const root = process.env.PLAYWRIGHT_BROWSERS_PATH
   if (!root || !existsSync(root)) return undefined
 
+  // Deux rangements selon la révision : `chrome-linux/` pour les anciennes,
+  // `chrome-linux64/` pour les récentes. Ne chercher que le premier laissait la
+  // suite entière échouer au lancement du navigateur sur une machine neuve,
+  // avec un message qui accuse Playwright et pas la détection.
   const candidates = readdirSync(root)
     .filter((entry) => /^chromium-\d+$/.test(entry))
     // Révision la plus récente en premier.
     .sort((a, b) => Number(b.split('-')[1]) - Number(a.split('-')[1]))
-    .map((entry) => join(root, entry, 'chrome-linux', 'chrome'))
+    .flatMap((entry) => [
+      join(root, entry, 'chrome-linux64', 'chrome'),
+      join(root, entry, 'chrome-linux', 'chrome'),
+    ])
 
   return candidates.find((path) => existsSync(path))
 }
